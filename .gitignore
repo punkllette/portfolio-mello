@@ -1,0 +1,8 @@
+# Raw uncompressed video master (>90 MB); use compressed assets/projeto-03.mp4 for web/GitHub
+assets/final.mp4
+assets/README-VIDEOS.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
