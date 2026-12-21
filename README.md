@@ -1,20 +1,14 @@
-# Mikael "Mello" — Design Portfolio
+# Mikael "Mello" — Design & Short-Form Video Portfolio
 
-Portfólio criativo de **Mikael "Mello"** (Creative Designer · Auveloir), construído em HTML, CSS e JavaScript puro com identidade editorial em creme (`#F4F0E6`) e carmim (`#A80F0F`).
+Portfólio bilíngue de **Mikael "Mello"** (`PT-BR` na raiz `/` e versão comercial em `EN` em `/en/`), construído em HTML, CSS e JavaScript puro com identidade editorial em creme (`#F4F0E6`) e carmim (`#A80F0F`).
 
-## Estrutura
+## Páginas
 
-- `index.html` — Capa, Sobre Mim, Skills, Projetos (#01 Serenata d' Favela, #02 Éter, #03 3VS Nutrition UGC), Serviços, Experiências, Educação e Contato.
-- `styles.css` — Sistema tipográfico (`Anton`, `Satisfy`, `Poppins`), layout responsivo e timelines em serpente.
-- `script.js` — Desenho dinâmico das timelines SVG, player vertical de vídeo 9:16, Lightbox e cópia rápida de contatos.
-- `assets/` — Favicon vetorial, imagens dos projetos e vídeo otimizado para web.
+- `/` (`index.html`) — Versão em Português para clientes no Brasil (preços em BRL, WhatsApp com mensagens pré-preenchidas por pacote).
+- `/en/` (`en/index.html`) — Versão comercial em Inglês focada em **Short-Form Video Editing** (Reels, TikTok, Shorts & UGC ads, prova numérica, pacotes em USD, *spec work* de talking-head e podcast clip, processo, FAQ e contato por e-mail + formulário).
 
-## Uso
+## Assets & Mídias
 
-Site estático sem dependências de build — abra `index.html` no navegador ou publique diretamente no GitHub Pages, Vercel ou Netlify.
-
-## Projetos em destaque
-
-- **Projeto #01 — Serenata d' Favela** (Filmmaker / Audiovisual)
-- **Projeto #02 — Éter / Artools** ([eter.auveloir.com](https://eter.auveloir.com))
-- **Projeto #03 — 3VS Nutrition Pure Creatine** (Edição de Vídeo / UGC)
+- `assets/og-en.png` — Imagem Open Graph `1200×630` com prova numérica para `/en/`.
+- `assets/projeto-03.mp4` — Vídeo UGC 3VS Nutrition otimizado para web (`6,6 MB`, H.264 `+faststart`).
+- `assets/spec-talking-head.png` e `assets/spec-podcast-clip.png` — Frames de formato *spec work* (os players ativam automaticamente se `spec-talking-head.mp4` ou `spec-podcast-clip.mp4` forem adicionados em `assets/`).

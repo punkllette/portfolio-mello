@@ -8,9 +8,12 @@
   const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
   const toastEl = document.getElementById('toast');
 
+  const isEnglish = (document.documentElement.lang || '').toLowerCase().startsWith('en');
+
   /* 1. Scroll Progress, Sticky Header & Deterministic Scroll-Spy --------- */
   const spyTargets = [
     { el: document.getElementById('inicio'), href: '' },
+    { el: document.getElementById('top'), href: '' },
     { el: document.getElementById('sobre'), href: '#sobre' },
     { el: document.getElementById('skills'), href: '#skills' },
     { el: document.getElementById('projetos'), href: '#projetos' },
@@ -18,7 +21,14 @@
     { el: document.getElementById('experiencias'), href: '#experiencias' },
     { el: document.getElementById('educacao'), href: '#experiencias' },
     { el: document.getElementById('contato'), href: '#contato' },
+    { el: document.getElementById('work'), href: '#work' },
+    { el: document.getElementById('rates'), href: '#rates' },
+    { el: document.getElementById('process'), href: '#process' },
+    { el: document.getElementById('faq'), href: '#faq' },
+    { el: document.getElementById('contact'), href: '#contact' },
   ].filter((t) => t.el);
+
+  const bottomHref = document.getElementById('contact') ? '#contact' : '#contato';
 
   function updateScrollState() {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -30,7 +40,7 @@
 
     let activeHref = '';
     if (docHeight > 0 && scrollTop >= docHeight - 24) {
-      activeHref = '#contato';
+      activeHref = bottomHref;
     } else {
       const triggerY = window.innerHeight * 0.34;
       for (const target of spyTargets) {
@@ -89,11 +99,11 @@
     revealEls.forEach((el) => el.classList.add('visible'));
   }
 
-  /* 4. Serpentine S-Curve SVG Builder ------------------------------------- */
+  /* 4. Serpentine S-Curve SVG Builder (supports 2+ rows dynamically) ------ */
   function drawSerpentine(container) {
     const svg = container.querySelector('.serpentine-svg');
     const rows = Array.from(container.querySelectorAll('.timeline-row'));
-    if (!svg || rows.length < 3) return;
+    if (!svg || rows.length < 2) return;
 
     if (window.innerWidth <= 720) {
       svg.innerHTML = '';
@@ -105,42 +115,45 @@
     const h = rect.height;
     if (w < 100 || h < 100) return;
 
-    const r1 = rows[0].getBoundingClientRect();
-    const r2 = rows[1].getBoundingClientRect();
-    const r3 = rows[2].getBoundingClientRect();
-
-    const y0 = Math.max(12, r1.top - rect.top);
-    const y1 = (r1.bottom - rect.top + (r2.top - rect.top)) / 2;
-    const y2 = (r2.bottom - rect.top + (r3.top - rect.top)) / 2;
-    const y3 = Math.min(h - 12, r3.bottom - rect.top);
-
-    const rad1 = Math.max(24, (y1 - y0) / 2);
-    const rad2 = Math.max(24, (y2 - y1) / 2);
-    const rad3 = Math.max(24, (y3 - y2) / 2);
+    const rowRects = rows.map((r) => r.getBoundingClientRect());
+    const ys = [Math.max(12, rowRects[0].top - rect.top)];
+    for (let i = 0; i < rowRects.length - 1; i++) {
+      ys.push((rowRects[i].bottom - rect.top + (rowRects[i + 1].top - rect.top)) / 2);
+    }
+    ys.push(Math.min(h - 12, rowRects[rowRects.length - 1].bottom - rect.top));
 
     const padSide = 16;
-    const leftTurnX = padSide + rad2;
-    const rightTurnX1 = w - padSide - rad1;
-    const rightTurnX3 = w - padSide - rad3;
     const startX = padSide + 14;
-    const endX = padSide + 14;
+    const commands = [`M ${startX} ${ys[0]}`];
+    let endX = startX;
 
-    const d = [
-      `M ${startX} ${y0}`,
-      `L ${rightTurnX1} ${y0}`,
-      `A ${rad1} ${rad1} 0 0 1 ${rightTurnX1} ${y1}`,
-      `L ${leftTurnX} ${y1}`,
-      `A ${rad2} ${rad2} 0 0 0 ${leftTurnX} ${y2}`,
-      `L ${rightTurnX3} ${y2}`,
-      `A ${rad3} ${rad3} 0 0 1 ${rightTurnX3} ${y3}`,
-      `L ${endX} ${y3}`
-    ].join(' ');
+    for (let i = 0; i < rows.length; i++) {
+      const yTop = ys[i];
+      const yBot = ys[i + 1];
+      const rad = Math.max(24, (yBot - yTop) / 2);
+      const turnsRight = i % 2 === 0;
+
+      if (turnsRight) {
+        const turnX = w - padSide - rad;
+        commands.push(`L ${turnX} ${yTop}`);
+        commands.push(`A ${rad} ${rad} 0 0 1 ${turnX} ${yBot}`);
+        endX = startX;
+      } else {
+        const turnX = padSide + rad;
+        commands.push(`L ${turnX} ${yTop}`);
+        commands.push(`A ${rad} ${rad} 0 0 0 ${turnX} ${yBot}`);
+        endX = w - padSide - 14;
+      }
+    }
+
+    commands.push(`L ${endX} ${ys[ys.length - 1]}`);
+    const d = commands.join(' ');
 
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     svg.innerHTML = `
       <path class="serpentine-path" d="${d}" />
-      <circle class="serpentine-dot" cx="${startX}" cy="${y0}" r="6.5" />
-      <circle class="serpentine-dot" cx="${endX}" cy="${y3}" r="6.5" />
+      <circle class="serpentine-dot" cx="${startX}" cy="${ys[0]}" r="6.5" />
+      <circle class="serpentine-dot" cx="${endX}" cy="${ys[ys.length - 1]}" r="6.5" />
     `;
 
     const path = svg.querySelector('.serpentine-path');
@@ -213,11 +226,11 @@
     video.addEventListener('click', togglePlayback);
     video.addEventListener('play', () => {
       frame.classList.add('is-playing');
-      if (toggleBtn) toggleBtn.setAttribute('aria-label', 'Pausar vídeo');
+      if (toggleBtn) toggleBtn.setAttribute('aria-label', isEnglish ? 'Pause video' : 'Pausar vídeo');
     });
     video.addEventListener('pause', () => {
       frame.classList.remove('is-playing');
-      if (toggleBtn) toggleBtn.setAttribute('aria-label', 'Reproduzir vídeo');
+      if (toggleBtn) toggleBtn.setAttribute('aria-label', isEnglish ? 'Play video' : 'Reproduzir vídeo');
     });
     video.addEventListener('timeupdate', () => {
       if (progressFill && video.duration > 0) {
@@ -237,7 +250,12 @@
         e.stopPropagation();
         video.muted = !video.muted;
         frame.classList.toggle('is-muted', video.muted);
-        muteBtn.setAttribute('aria-label', video.muted ? 'Ativar som' : 'Silenciar vídeo');
+        muteBtn.setAttribute(
+          'aria-label',
+          isEnglish
+            ? (video.muted ? 'Unmute video' : 'Mute video')
+            : (video.muted ? 'Ativar som' : 'Silenciar vídeo')
+        );
       });
     }
   });
@@ -321,8 +339,72 @@
         document.body.removeChild(temp);
       }
       btn.classList.add('copied');
-      showToast(`Copiado: ${value}`);
+      showToast((isEnglish ? 'Copied: ' : 'Copiado: ') + value);
       setTimeout(() => btn.classList.remove('copied'), 1600);
     });
   });
+
+  /* 8. English Contact Form & Package Pre-selection ----------------------- */
+  const enForm = document.getElementById('enContactForm');
+  const pkgSelect = document.getElementById('cfPackage');
+  const copyBriefBtn = document.getElementById('copyBriefBtn');
+
+  document.querySelectorAll('[data-select-package]').forEach((cta) => {
+    cta.addEventListener('click', () => {
+      const pkg = cta.getAttribute('data-select-package');
+      if (pkgSelect && pkg) {
+        pkgSelect.value = pkg;
+      }
+      const briefInput = document.getElementById('cfBrief');
+      if (briefInput) {
+        setTimeout(() => briefInput.focus({ preventScroll: true }), 450);
+      }
+    });
+  });
+
+  function buildBriefText() {
+    if (!enForm) return '';
+    const name = (enForm.elements.name.value || '').trim();
+    const email = (enForm.elements.email.value || '').trim();
+    const pkg = (enForm.elements.package.value || '').trim();
+    const brief = (enForm.elements.brief.value || '').trim();
+    return [
+      `Name: ${name || '(not provided)'}`,
+      `Email: ${email || '(not provided)'}`,
+      `Package: ${pkg}`,
+      '',
+      'Project brief / footage link:',
+      brief || '(add details here)',
+    ].join('\n');
+  }
+
+  if (enForm) {
+    enForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pkg = (enForm.elements.package.value || 'Short-form video editing').trim();
+      const subject = encodeURIComponent(`Video Editing Project — ${pkg}`);
+      const body = encodeURIComponent(buildBriefText());
+      window.location.href = `mailto:mello@auveloir.com?subject=${subject}&body=${body}`;
+      showToast('Opening email client...');
+    });
+  }
+
+  if (copyBriefBtn && enForm) {
+    copyBriefBtn.addEventListener('click', async () => {
+      const text = buildBriefText();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+      }
+      showToast('Brief copied to clipboard');
+    });
+  }
 })();
