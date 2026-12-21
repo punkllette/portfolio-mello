@@ -14,6 +14,7 @@
     { el: document.getElementById('sobre'), href: '#sobre' },
     { el: document.getElementById('skills'), href: '#skills' },
     { el: document.getElementById('projetos'), href: '#projetos' },
+    { el: document.getElementById('servicos'), href: '#servicos' },
     { el: document.getElementById('experiencias'), href: '#experiencias' },
     { el: document.getElementById('educacao'), href: '#experiencias' },
     { el: document.getElementById('contato'), href: '#contato' },

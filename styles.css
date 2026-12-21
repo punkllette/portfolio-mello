@@ -873,6 +873,212 @@ button {
 }
 
 /* ==========================================================================
+   SERVIÇOS (Editorial Rate Card + Process)
+   ========================================================================== */
+.services-section {
+  border-top: 1px solid rgba(168, 15, 15, 0.14);
+}
+
+.services-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.services-header .section-heading {
+  margin-bottom: 0;
+}
+
+.services-subtitle {
+  font-size: clamp(1.12rem, 2vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--crimson);
+  max-width: 46ch;
+  opacity: 0.9;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.service-card {
+  border: var(--border-frame);
+  border-radius: var(--radius-md);
+  padding: clamp(1.65rem, 3vw, 2.35rem);
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.service-card:hover {
+  background: rgba(234, 227, 211, 0.42);
+  border-color: var(--burgundy);
+}
+
+.service-title {
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--crimson);
+}
+
+.service-pricing {
+  margin-top: 0.75rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(168, 15, 15, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+.service-price-main {
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+.service-price-alt {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--crimson);
+  opacity: 0.8;
+}
+
+.service-desc {
+  margin-top: 1.15rem;
+  font-size: 0.98rem;
+  line-height: 1.66;
+  color: var(--crimson);
+}
+
+.service-list {
+  list-style: none;
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.service-list li {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--crimson);
+  opacity: 0.9;
+}
+
+.service-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--crimson);
+  opacity: 0.65;
+}
+
+.service-card-foot {
+  padding-top: 0.25rem;
+}
+
+.service-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--crimson);
+  color: var(--on-crimson);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.22s ease;
+}
+
+.service-cta:hover {
+  background: var(--burgundy);
+}
+
+.service-cta--compact {
+  padding: 0.58rem 1.2rem;
+  font-size: 0.88rem;
+}
+
+/* Como funciona */
+.process-block {
+  margin-top: clamp(3.5rem, 6.5vw, 5rem);
+  padding-top: clamp(2.25rem, 4vw, 3.25rem);
+  border-top: 1.5px solid var(--crimson);
+}
+
+.process-heading {
+  font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--crimson);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.process-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.process-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.process-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 0.95;
+  color: var(--crimson);
+}
+
+.process-steps p {
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--crimson);
+  opacity: 0.92;
+}
+
+/* Rodapé da seção Serviços */
+.services-footer {
+  margin-top: clamp(2.75rem, 5vw, 4rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(168, 15, 15, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.75rem;
+}
+
+.services-location {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--crimson);
+}
+
+.services-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* ==========================================================================
    SLIDES 7 & 8 — SERPENTINE TIMELINES
    ========================================================================== */
 .timeline-section {
@@ -1282,6 +1488,14 @@ button {
   .showcase-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 720px) {
@@ -1333,6 +1547,11 @@ button {
 
   .timeline-num {
     font-size: 2.5rem;
+  }
+
+  .process-steps {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
 
